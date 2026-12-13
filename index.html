@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=contain">
   <link rel="icon" href="data:,">
-  <title>Clay Court Doubles</title>
+  <title>Mino Padel</title>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; overflow: hidden; overscroll-behavior: none; background: #294b47; color: #fff0cd; font: 16px system-ui,sans-serif; }
@@ -17,9 +17,9 @@
   </style>
 </head>
 <body>
-  <canvas id="court" tabindex="0" aria-label="Doubles tennis court"></canvas>
-  <div id="loading" role="status"><h1>Clay Court Doubles</h1><progress id="progress" max="1" value="0"></progress><p id="message">Loading the court...</p></div>
-  <script src="Build/Web.loader.js?v=22c457555361460d"></script>
+  <canvas id="court" tabindex="0" aria-label="Doubles padel court"></canvas>
+  <div id="loading" role="status"><h1>Mino Padel</h1><progress id="progress" max="1" value="0"></progress><p id="message">Loading the court...</p></div>
+  <script src="Build/Web.loader.js?v=830a5e10c15cbc5c"></script>
   <script>
     const court = document.getElementById('court');
     // Keep canvas input in CSS coordinates while bounding the actual GPU workload.
@@ -35,9 +35,9 @@
     sizeCourt();
     new ResizeObserver(sizeCourt).observe(court);
     const config = {
-      dataUrl: 'Build/Web.data.unityweb?v=477c4ed6b807a7a3',
+      dataUrl: 'Build/Web.data.unityweb?v=7f0ac6d1e3752e03',
       frameworkUrl: 'Build/Web.framework.js.unityweb?v=0a1634f13bae05c1',
-      codeUrl: 'Build/Web.wasm.unityweb?v=23a0ddb2c73e23c4',
+      codeUrl: 'Build/Web.wasm.unityweb?v=f97875ea4b5106a2',
       streamingAssetsUrl: 'StreamingAssets',
       companyName: "DefaultCompany",
       productName: "Clay Court Doubles",
