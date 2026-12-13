@@ -18,19 +18,31 @@
 </head>
 <body>
   <canvas id="court" tabindex="0" aria-label="Doubles tennis court"></canvas>
-  <div id="loading" role="status"><h1>Clay Court Doubles</h1><progress id="progress" max="1" value="0"></progress><p id="message">Loading the courtâ€¦</p></div>
-  <script src="Build/Web.loader.js"></script>
+  <div id="loading" role="status"><h1>Clay Court Doubles</h1><progress id="progress" max="1" value="0"></progress><p id="message">Loading the court...</p></div>
+  <script src="Build/Web.loader.js?v=22c457555361460d"></script>
   <script>
     const court = document.getElementById('court');
+    // Keep canvas input in CSS coordinates while bounding the actual GPU workload.
+    const pixelBudget = matchMedia('(pointer: coarse)').matches ? 480000 : 1000000;
+    function sizeCourt() {
+      const w = court.clientWidth, h = court.clientHeight;
+      if (!w || !h) return;
+      const scale = Math.min(devicePixelRatio || 1, 1.15, Math.sqrt(pixelBudget / (w * h)));
+      const width = Math.round(w * scale), height = Math.round(h * scale);
+      if (court.width !== width) court.width = width;
+      if (court.height !== height) court.height = height;
+    }
+    sizeCourt();
+    new ResizeObserver(sizeCourt).observe(court);
     const config = {
-      dataUrl: 'Build/Web.data.unityweb',
-      frameworkUrl: 'Build/Web.framework.js.unityweb',
-      codeUrl: 'Build/Web.wasm.unityweb',
+      dataUrl: 'Build/Web.data.unityweb?v=477c4ed6b807a7a3',
+      frameworkUrl: 'Build/Web.framework.js.unityweb?v=0a1634f13bae05c1',
+      codeUrl: 'Build/Web.wasm.unityweb?v=23a0ddb2c73e23c4',
       streamingAssetsUrl: 'StreamingAssets',
       companyName: "DefaultCompany",
       productName: "Clay Court Doubles",
       productVersion: "0.1.0",
-      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5)
+      matchWebGLToCanvasSize: false
     };
     createUnityInstance(court, config, value => document.getElementById('progress').value = value)
       .then(() => { document.getElementById('loading').hidden = true; court.focus(); })
