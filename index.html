@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=contain">
+  <link rel="icon" href="data:,">
+  <title>Clay Court Doubles</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; overflow: hidden; overscroll-behavior: none; background: #294b47; color: #fff0cd; font: 16px system-ui,sans-serif; }
+    canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; touch-action: none; outline: none; }
+    #loading { position: fixed; inset: 0; display: grid; align-content: center; justify-content: center; gap: .8rem; text-align: center; background: #182f34; }
+    #loading[hidden] { display: none; }
+    h1 { margin: 0; font-size: 1.65rem; }
+    progress { width: 16rem; accent-color: #e9fc59; }
+    #message { max-width: 30rem; margin: 0 1rem; }
+  </style>
+</head>
+<body>
+  <canvas id="court" tabindex="0" aria-label="Doubles tennis court"></canvas>
+  <div id="loading" role="status"><h1>Clay Court Doubles</h1><progress id="progress" max="1" value="0"></progress><p id="message">Loading the courtâ€¦</p></div>
+  <script src="Build/Web.loader.js"></script>
+  <script>
+    const court = document.getElementById('court');
+    const config = {
+      dataUrl: 'Build/Web.data.unityweb',
+      frameworkUrl: 'Build/Web.framework.js.unityweb',
+      codeUrl: 'Build/Web.wasm.unityweb',
+      streamingAssetsUrl: 'StreamingAssets',
+      companyName: "DefaultCompany",
+      productName: "Clay Court Doubles",
+      productVersion: "0.1.0",
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5)
+    };
+    createUnityInstance(court, config, value => document.getElementById('progress').value = value)
+      .then(() => { document.getElementById('loading').hidden = true; court.focus(); })
+      .catch(error => { document.getElementById('message').textContent = String(error); });
+  </script>
+</body>
+</html>
