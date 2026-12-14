@@ -19,7 +19,7 @@
 <body>
   <canvas id="court" tabindex="0" aria-label="Doubles padel court"></canvas>
   <div id="loading" role="status"><h1>Mino Padel</h1><progress id="progress" max="1" value="0"></progress><p id="message">Loading the court...</p></div>
-  <script src="Build/Web.loader.js?v=b94fc3669a5a84c8"></script>
+  <script src="Build/Web.loader.js?v=54ecd0608f15af42"></script>
   <script>
     const court = document.getElementById('court');
     // Keep canvas input in CSS coordinates while bounding the actual GPU workload.
@@ -60,9 +60,9 @@
     sizeCourt();
     new ResizeObserver(sizeCourt).observe(court);
     const config = {
-      dataUrl: 'Build/Web.data.unityweb?v=3d07f20a16f14f97',
+      dataUrl: 'Build/Web.data.unityweb?v=b31432aab4c921e6',
       frameworkUrl: 'Build/Web.framework.js.unityweb?v=0a1634f13bae05c1',
-      codeUrl: 'Build/Web.wasm.unityweb?v=620970b8e1c36ec4',
+      codeUrl: 'Build/Web.wasm.unityweb?v=39ec63e7b56a7cee',
       streamingAssetsUrl: 'StreamingAssets',
       companyName: "DefaultCompany",
       productName: "Clay Court Doubles",
