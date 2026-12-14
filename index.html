@@ -7,9 +7,9 @@
   <title>Mino Padel</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; overflow: hidden; overscroll-behavior: none; background: #294b47; color: #fff0cd; font: 16px system-ui,sans-serif; }
+    body { margin: 0; overflow: hidden; overscroll-behavior: none; background: #0b1938; color: #fff0cd; font: 16px system-ui,sans-serif; }
     canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; touch-action: none; outline: none; }
-    #loading { position: fixed; inset: 0; display: grid; align-content: center; justify-content: center; gap: .8rem; text-align: center; background: #182f34; }
+    #loading { position: fixed; inset: 0; display: grid; align-content: center; justify-content: center; gap: .8rem; text-align: center; background: #0b1938; }
     #loading[hidden] { display: none; }
     h1 { margin: 0; font-size: 1.65rem; }
     progress { width: 16rem; accent-color: #e9fc59; }
@@ -19,15 +19,40 @@
 <body>
   <canvas id="court" tabindex="0" aria-label="Doubles padel court"></canvas>
   <div id="loading" role="status"><h1>Mino Padel</h1><progress id="progress" max="1" value="0"></progress><p id="message">Loading the court...</p></div>
-  <script src="Build/Web.loader.js?v=830a5e10c15cbc5c"></script>
+  <script src="Build/Web.loader.js?v=b94fc3669a5a84c8"></script>
   <script>
     const court = document.getElementById('court');
     // Keep canvas input in CSS coordinates while bounding the actual GPU workload.
-    const pixelBudget = matchMedia('(pointer: coarse)').matches ? 480000 : 1000000;
+    const coarse = matchMedia('(pointer: coarse)').matches;
+    const pixelBudget = coarse ? 540000 : 1100000;
+    let quality = 1;
+    // Long windows and separate thresholds prevent resize oscillation.
+    let previous = 0, samples = 0, elapsed = 0, fast = 0;
+    function adapt(now) {
+      requestAnimationFrame(adapt);
+      const interval = now - previous;
+      previous = now;
+      if (document.hidden || interval > 400 || court.matches(':active')) {
+        samples = elapsed = fast = 0;
+        return;
+      }
+      elapsed += interval;
+      if (++samples < 90) return;
+      const ms = elapsed / samples;
+      fast = ms < 19 ? fast + 1 : 0;
+      samples = elapsed = 0;
+      const next = ms > 29 ? Math.max(.72, quality - .14) :
+        fast >= 4 ? Math.min(1, quality + .14) : quality;
+      if (Math.abs(next - quality) > .01) {
+        quality = next;
+        fast = 0;
+        sizeCourt();
+      }
+    }
     function sizeCourt() {
       const w = court.clientWidth, h = court.clientHeight;
       if (!w || !h) return;
-      const scale = Math.min(devicePixelRatio || 1, 1.15, Math.sqrt(pixelBudget / (w * h)));
+      const scale = quality * Math.min(devicePixelRatio || 1, 1.15, Math.sqrt(pixelBudget / (w * h)));
       const width = Math.round(w * scale), height = Math.round(h * scale);
       if (court.width !== width) court.width = width;
       if (court.height !== height) court.height = height;
@@ -35,9 +60,9 @@
     sizeCourt();
     new ResizeObserver(sizeCourt).observe(court);
     const config = {
-      dataUrl: 'Build/Web.data.unityweb?v=7f0ac6d1e3752e03',
+      dataUrl: 'Build/Web.data.unityweb?v=3d07f20a16f14f97',
       frameworkUrl: 'Build/Web.framework.js.unityweb?v=0a1634f13bae05c1',
-      codeUrl: 'Build/Web.wasm.unityweb?v=f97875ea4b5106a2',
+      codeUrl: 'Build/Web.wasm.unityweb?v=620970b8e1c36ec4',
       streamingAssetsUrl: 'StreamingAssets',
       companyName: "DefaultCompany",
       productName: "Clay Court Doubles",
@@ -45,7 +70,7 @@
       matchWebGLToCanvasSize: false
     };
     createUnityInstance(court, config, value => document.getElementById('progress').value = value)
-      .then(() => { document.getElementById('loading').hidden = true; court.focus(); })
+      .then(() => { document.getElementById('loading').hidden = true; court.focus(); requestAnimationFrame(adapt); })
       .catch(error => { document.getElementById('message').textContent = String(error); });
   </script>
 </body>
